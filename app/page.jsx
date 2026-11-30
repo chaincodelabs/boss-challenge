@@ -503,7 +503,7 @@ const FadeIn = ({ delay = 0, className = '', children }) => (
 );
 
 // Where the Apply button sends people.
-const APPLICATION_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSew4DMO6OHLVVOgsyEog7cljOkjfBLC5mkBMyaz8abdtm_M1w/viewform?usp=header';
+const APPLICATION_FORM_URL = 'https://tally.so/r/X5589O';
 
 // Referral links: someone arrives at bosschallenge.xyz/?ref=<code>, the code is remembered, and
 // the Apply button passes it on to the application form.
@@ -638,7 +638,7 @@ const BossChallengeLanding = () => {
           Six weeks. No deadlines. Just you, hard problems, and a chance to show your potential as a bitcoin contributor.
         </p>
         <p className="text-[length:clamp(15px,1.4vw,20px)] leading-[1.6] text-boss-muted">
-          January 11 - February 19, 2027 · Free and open to anyone, anywhere · Applications open December 1
+          January 11 - February 19, 2027 · Free and open to anyone, anywhere · Applications close December 31
         </p>
         <a
           id="apply"
@@ -648,7 +648,7 @@ const BossChallengeLanding = () => {
           onClick={() => trackApplyClick('hero')}
           className="self-start mt-[22px] px-7 py-4 bg-boss-accent hover:bg-[#FFA436] active:bg-boss-accent-press text-boss-on-accent font-ui font-semibold text-[length:clamp(15px,1.3vw,19px)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-boss-code focus-visible:outline-offset-[3px]"
         >
-          Join the waitlist
+          Apply
         </a>
       </div>
     </section>
