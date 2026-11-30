@@ -502,7 +502,62 @@ const FadeIn = ({ delay = 0, className = '', children }) => (
   </motion.div>
 );
 
+// Where the Apply button sends people.
+const APPLICATION_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSew4DMO6OHLVVOgsyEog7cljOkjfBLC5mkBMyaz8abdtm_M1w/viewform?usp=header';
+
+// Referral links: someone arrives at bosschallenge.xyz/?ref=<code>, the code is remembered, and
+// the Apply button passes it on to the application form.
+
+// Query parameter carrying the code on links to this site.
+const SITE_REFERRAL_PARAM = 'ref';
+// Query parameter the code is sent under on the form link. Must match the name of the form's
+// hidden field, which is what records it.
+const FORM_REFERRAL_PARAM = 'referrer';
+// localStorage key that remembers the code across pages and visits.
+const REFERRAL_STORAGE_KEY = 'boss_ref';
+// Valid codes are `<org>` or `<org>-<source>`, e.g. `chaincode` or `chaincode-chatgpt`: lowercase
+// letters and digits, with at most one hyphen between the two parts. Anything else is ignored.
+// Starting with a letter or digit also keeps codes from being read as spreadsheet formulas
+// (=, +, -, @) when responses are exported.
+const REFERRAL_CODE_PATTERN = /^[a-z0-9]{1,32}(-[a-z0-9]{1,32})?$/;
+
+// Returns the code lowercased if it's valid, otherwise null.
+const normalizeReferralCode = (code) => {
+  if (typeof code !== 'string') return null;
+  const lower = code.toLowerCase();
+  return REFERRAL_CODE_PATTERN.test(lower) ? lower : null;
+};
+
+// Saves a valid code from this page's URL, then returns the remembered code (or null).
+const readReferralCode = () => {
+  const fromUrl = normalizeReferralCode(
+    new URLSearchParams(window.location.search).get(SITE_REFERRAL_PARAM),
+  );
+  try {
+    if (fromUrl) window.localStorage.setItem(REFERRAL_STORAGE_KEY, fromUrl);
+    return normalizeReferralCode(window.localStorage.getItem(REFERRAL_STORAGE_KEY));
+  } catch {
+    // Storage can be unavailable (e.g. blocked cookies); fall back to this visit's code.
+    return fromUrl;
+  }
+};
+
+// The Apply button's link: the form URL, plus the referral code once one is found.
+const useApplyHref = (formUrl) => {
+  const [href, setHref] = React.useState(formUrl);
+  React.useEffect(() => {
+    const code = readReferralCode();
+    if (!code) return;
+    const url = new URL(formUrl);
+    url.searchParams.set(FORM_REFERRAL_PARAM, code);
+    setHref(url.toString());
+  }, [formUrl]);
+  return href;
+};
+
 const BossChallengeLanding = () => {
+  const applyHref = useApplyHref(APPLICATION_FORM_URL);
+
   const trackApplyClick = () => {
     if (typeof window !== 'undefined' && window.umami) {
       const referrer = document.referrer ? new URL(document.referrer).hostname : 'direct';
@@ -587,7 +642,7 @@ const BossChallengeLanding = () => {
         </p>
         <a
           id="apply"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSew4DMO6OHLVVOgsyEog7cljOkjfBLC5mkBMyaz8abdtm_M1w/viewform?usp=header"
+          href={applyHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackApplyClick('hero')}
