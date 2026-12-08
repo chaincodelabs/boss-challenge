@@ -1130,6 +1130,7 @@ const BossChallengeLanding = () => {
                       { year: 2026, name: 'ek', image: 'ek.jpg', github: 'https://github.com/ekzyis', fundedBy: 'OpenSats', fundedByUrl: 'https://opensats.org', project: 'smite', projectUrl: 'https://github.com/lnfuzz/smite' },
                       { year: 2026, name: 'Vadim', image: 'vadim.jpg', github: 'https://github.com/vadim-anfv', fundedBy: 'OpenSats', fundedByUrl: 'https://opensats.org', project: 'BDK', projectUrl: 'https://bitcoindevkit.org/' },
                       { year: 2026, name: 'su', image: 'su.jpg', github: 'https://github.com/xstoicunicornx', fundedBy: 'Payjoin Foundation', fundedByUrl: 'https://payjoin.org/foundation', project: 'Payjoin', projectUrl: 'https://payjoindevkit.org/' },
+                      { year: 2026, name: 'winterrdog', image: 'winterrdog.jpg', github: 'https://github.com/winterrdog', fundedBy: 'Btrust', fundedByUrl: 'https://btrust.tech', project: 'Bitcoin Core', projectUrl: 'https://github.com/bitcoin/bitcoin' },
                       { year: 2026, name: 'Yeji', image: 'yeji.jpg', github: 'https://github.com/febyeji', project: 'lean-miniscript', projectUrl: 'https://github.com/febyeji/lean-miniscript' },
                       { year: 2026, name: 'Peter', image: 'peter.jpg', github: 'https://github.com/pzafonte', project: 'kernel-node', projectUrl: 'https://github.com/kernel-node/kernel-node' },
                       { year: 2026, name: 'Noah', image: 'noah.png', github: 'https://github.com/noahjoeris', project: 'BDK', projectUrl: 'https://bitcoindevkit.org/' },
