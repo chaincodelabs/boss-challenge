@@ -159,6 +159,31 @@ const TestimonialVideos = () => {
       thumbnail: '/img/boss-alum/sangbida.jpg',
       quote: "The BOSS challenge was enlightening, testing and inspiring",
     },
+    {
+      id: 'yeji',
+      name: 'Yeji',
+      role: 'lean-miniscript',
+      vimeoId: '1258287405',
+      thumbnail: '/img/boss-alum/yeji.jpg',
+      quote: "The challenge was intense, practical, and rewarding",
+    },
+    {
+      id: 'ek',
+      name: 'ek',
+      role: 'smite',
+      fundedBy: 'OpenSats',
+      vimeoId: '1258287404',
+      thumbnail: '/img/boss-alum/ek.jpg',
+      quote: "The BOSS Challenge gave me everything I needed",
+    },
+    {
+      id: 'noah',
+      name: 'Noah',
+      role: 'BDK',
+      vimeoId: '1258287406',
+      thumbnail: '/img/boss-alum/noah.png',
+      quote: "I actually had what it takes to contribute to Bitcoin",
+    },
   ];
 
   const openVideo = (testimonial) => {
@@ -190,12 +215,12 @@ const TestimonialVideos = () => {
     <>
       {/* Testimonials */}
       <div className="relative">
-        <div 
-          className={`overflow-hidden transition-all duration-500 ease-out ${
-            showAll ? 'max-h-[5000px]' : 'max-h-[680px] sm:max-h-[720px] lg:max-h-[480px]'
+        <div
+          className={`grid transition-[grid-template-rows] duration-500 ease-out ${
+            showAll ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
           }`}
         >
-          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden min-h-[680px] sm:min-h-[720px] lg:min-h-[480px]">
             {testimonials.map((testimonial, idx) => (
           <motion.div
             key={testimonial.id}
@@ -269,8 +294,8 @@ const TestimonialVideos = () => {
                     <h4 className="text-boss-bg font-semibold text-sm truncate">
                       {testimonial.name}
                     </h4>
-                    <p className="text-xs truncate">
-                      {testimonial.fundedBy && <span className="text-boss-bg/70 font-medium">{testimonial.fundedBy}</span>}
+                    <p className="text-xs truncate text-boss-bg/70 font-medium">
+                      {testimonial.fundedBy || testimonial.role}
                     </p>
                   </div>
                 </div>
