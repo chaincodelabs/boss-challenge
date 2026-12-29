@@ -182,7 +182,7 @@ const TestimonialVideos = () => {
       role: 'BDK',
       vimeoId: '1258287406',
       thumbnail: '/img/boss-alum/noah.png',
-      quote: "I actually had what it takes to contribute to Bitcoin",
+      quote: "I actually had what it takes to contribute to bitcoin",
     },
   ];
 
