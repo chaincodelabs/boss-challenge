@@ -527,8 +527,8 @@ const FadeIn = ({ delay = 0, className = '', children }) => (
   </motion.div>
 );
 
-// Where the Apply button sends people.
-const APPLICATION_FORM_URL = 'https://tally.so/r/X5589O';
+// Where the hero button sends people. Applications are closed, so this is the waitlist form.
+const APPLICATION_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSew4DMO6OHLVVOgsyEog7cljOkjfBLC5mkBMyaz8abdtm_M1w/viewform?usp=header';
 
 // Referral links: someone arrives at bosschallenge.xyz/?ref=<code>, the code is remembered, and
 // the Apply button passes it on to the application form.
@@ -673,7 +673,7 @@ const BossChallengeLanding = () => {
           onClick={() => trackApplyClick('hero')}
           className="self-start mt-[22px] px-7 py-4 bg-boss-accent hover:bg-[#FFA436] active:bg-boss-accent-press text-boss-on-accent font-ui font-semibold text-[length:clamp(15px,1.3vw,19px)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-boss-code focus-visible:outline-offset-[3px]"
         >
-          Apply
+          Join the waitlist
         </a>
       </div>
     </section>
